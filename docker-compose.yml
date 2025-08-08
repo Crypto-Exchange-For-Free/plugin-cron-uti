@@ -1,0 +1,278 @@
+version: '3'
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: plugin-cronjob-mongodb
+    ports:
+      - '0.0.0.0:27099:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - cronjob-network
+
+  gas:
+    build:
+      context: gas
+    volumes:
+      - ./gas:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: gas
+    restart: on-failure
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  eth_withdraw:
+    build:
+      context: eth_withdraw
+    volumes:
+      - ./eth_withdraw:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: eth_withdraw
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  withdraw-refundation:
+    build:
+      context: withdraw-refundation
+    volumes:
+      - ./withdraw-refundation:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: withdraw-refundation
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  stake:
+    build:
+      context: stake
+    volumes:
+      - ./stake:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: stake
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  competition:
+    build:
+      context: competition
+    volumes:
+      - ./competition:/usr/src/app
+      - ./competition/logs:/logs
+    container_name: competition
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - NODE_ENV=production
+
+  referral:
+    build:
+      context: referral
+    volumes:
+      - ./referral:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: referral
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  ieo:
+    build:
+      context: ieo
+    volumes:
+      - ./ieo:/usr/src/app
+      - /usr/src/app/node_modules
+    container_name: ieo
+    restart: always
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+  
+  trades:
+    build:
+      context: trades
+    volumes:
+      - ./trades:/app
+      - /app/trades
+    container_name: trades
+    restart: on-failure
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - PROFIT_HOST_UID=${PROFIT_HOST_UID}
+  bots-liquid:
+    build:
+      context: bots-liquid
+    volumes:
+      - ./bots-liquid:/app
+      - /app/bots-liquid
+    container_name: bots-liquid
+    restart: on-failure
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '5'
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - BOTS_LIQUID_HOST_UID=${BOTS_LIQUID_HOST_UID}
+
+  gift:
+    build:
+      context: gift
+    volumes:
+      - ./gift:/app
+      - /app/gift
+    container_name: gift
+    restart: on-failure
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+
+  # push-notification:
+  #   build:
+  #     context: push-notification
+  #   volumes:
+  #     - ./push-notification:/app
+  #     - /app/push-notification
+  #   container_name: push-notification
+  #   restart: on-failure
+  #   environment:
+  #     - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+  #     - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+  #     - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+  #     - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+  #     - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID}
+  #     - FIREBASE_PRIVATE_KEY=${FIREBASE_PRIVATE_KEY}
+  #     - FIREBASE_CLIENT_EMAIL=${FIREBASE_CLIENT_EMAIL}
+
+  profit:
+    build:
+      context: profit
+    volumes:
+      - ./profit:/app
+    container_name: profit
+    restart: on-failure
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - MONGO_URI=mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@plugin-cronjob-mongodb:27017/?authSource=admin
+    networks:
+      - cronjob-network
+
+  pre-sale:
+    build:
+      context: pre-sale
+    volumes:
+      - ./pre-sale:/app
+    container_name: pre-sale
+    restart: on-failure
+    environment:
+      - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+      - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+      - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+      - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    networks:
+      - cronjob-network
+
+  # holder:
+  #   build:
+  #     context: holder
+  #   volumes:
+  #     - ./holder:/usr/src/app
+  #     - /usr/src/app/node_modules
+  #   container_name: holder
+  #   restart: always
+  #   environment:
+  #     - MYSQL_ENV_HOST=${MYSQL_ENV_HOST}
+  #     - MYSQL_ENV_PORT=${MYSQL_ENV_PORT}
+  #     - MYSQL_ENV_USER=${MYSQL_ENV_USER}
+  #     - MYSQL_ENV_PASSWORD=${MYSQL_ENV_PASSWORD}
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  cronjob-network:
+    driver: bridge

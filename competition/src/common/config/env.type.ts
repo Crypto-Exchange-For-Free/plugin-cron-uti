@@ -1,0 +1,37 @@
+export interface ENV {
+  HOST: string | undefined;
+  PORT: number | undefined;
+  NODE_ENV: string | undefined;
+  CONTEXT_PATH: string | undefined;
+  MYSQL_ENV_HOST: string | undefined;
+  MYSQL_ENV_PORT: number | undefined;
+  MYSQL_ENV_USER: string | undefined;
+  MYSQL_ENV_PASSWORD: string | undefined;
+  MYSQL_ENV_TYPE: 'mysql';
+  JWT_SECRET_KEY: string | undefined;
+  CURRENT_MODE: string | undefined;
+  RESOURCES_DIR: string | undefined;
+  SITE_NAME: string | undefined;
+  SITE_URL: string | undefined;
+  TELE_BOT_TOKEN: string | undefined;
+  TELE_GROUP_ID: string | undefined;
+  DISCORD_BOT_TOKEN: string | undefined;
+  DISCORD_GUILD_ID: string | undefined;
+  LINK_JOIN_TELE: string | undefined;
+  LINK_JOIN_DISCORD: string | undefined;
+  LINK_FOLLOW_X: string | undefined;
+  TOTAL_AMOUNT: string | undefined;
+  AMOUNT_PER_USER: string | undefined;
+  MAX_USER: string | undefined;
+  DATE_WITHDRAW: string | undefined;
+  CURRENT_BALANCE: string | undefined;
+  TOKEN_NAME: string | undefined;
+  DAILY_REMINDER: string | undefined;
+  RANDOM_WINNER: string | undefined;
+  OWNER_ID: string | undefined;
+  APP_KEY: string | undefined;
+  APP_SECRET: string | undefined;
+  ACCESS_TOKEN: string | undefined;
+  ACCESS_SECRET: string | undefined;
+  API: string | undefined;
+}
